@@ -286,7 +286,10 @@ header{cursor:default}
 @media(prefers-reduced-motion:reduce){.led{animation:none}}
 .dbl{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12.5px;color:var(--tx)}
 .dbs{text-align:center;font-size:11.5px;color:var(--mu);margin-top:4px;line-height:1.4}
-#dbf{margin:6px 0 8px}
+#dbf{margin:2px 0 0;padding:11px 12px;border-radius:16px;background:var(--s1);border:1px solid var(--ln)}
+.ft-sep{display:flex;align-items:center;gap:12px;margin:16px 0 12px;color:var(--gd);font-size:15px}
+.ft-sep::before,.ft-sep::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--ln),transparent)}
+.ft-ver{letter-spacing:.02em}
 .tabs{display:flex;gap:8px;margin:10px 0 0}
 .tb{flex:1;min-height:46px;border:0;border-radius:14px;background:var(--s2);color:var(--tx);font-weight:800;font-size:15px}
 .tb.on{background:var(--gd);color:#201803}
@@ -333,8 +336,15 @@ header{cursor:default}
 <div class="priv">Só curiosidade, sem promessa de acerto. 🐾</div>
 <section class="ticket adm" id="adm" hidden></section>
 </main>
-<footer><div class="ft-line"></div><div id="dbf"></div><div class="ft-txt">Criado por <b>Le Miastkuosky</b></div></footer>
+<footer>
+  <div class="ft-line"></div>
+  <div id="dbf"></div>
+  <div class="ft-sep" aria-hidden="true">🐾</div>
+  <div class="ft-txt">Criado por <b>Le Miastkuosky</b></div>
+  <span class="ft-ver" id="ver"></span>
+</footer>
 <script>
+const VERSAO='2.0.0',VDATA='09/12/2026';   // troque a cada atualização da página
 const WK='https://patient-sun-0112.le-miastkuosky.workers.dev';
 const SYNC=WK+'/?sync=1',LOGU=WK+'/?log=1';
 const ST=["07:20","09:20","11:20","14:20","16:20","18:20","21:20","23:20"];
@@ -626,6 +636,7 @@ function irNum(v){
   clearTimeout(logTm);logTm=setTimeout(logSearch,1200);window.scrollTo(0,0);
 }
 $('#sq').addEventListener('input',e=>{SQS=e.target.value;updS();schedLogS()});
+$('#ver').textContent='v'+VERSAO+' · '+VDATA;
 setInterval(load,36e5);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-LASTCHK>36e5)load()});
 upd();load();admInit();
